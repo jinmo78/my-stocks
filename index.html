@@ -244,6 +244,8 @@ function toast(msg, ms=2600){
      (내 프록시 → 공개 프록시 순서로 시도)
    - 환율: open.er-api.com (CORS 허용, 키 불필요)
    ========================================================= */
+// 내 전용 Cloudflare Worker 프록시 (cloudflare-worker.js 를 배포한 주소, Yahoo 주소만 중계)
+const BUILTIN_PROXY = 'https://stock-proxy.dejay260515.workers.dev';
 const PUBLIC_PROXIES = [
   { id:'corslol',    make:u => 'https://api.cors.lol/?url=' + encodeURIComponent(u) },
   { id:'allorigins', make:u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u) },
@@ -256,6 +258,9 @@ function proxyList(){
     list.push({ id:'mine', make:u => mine.includes('?')
       ? mine + encodeURIComponent(u)
       : mine.replace(/\/+$/,'') + '/?url=' + encodeURIComponent(u) });
+  }
+  if(BUILTIN_PROXY && BUILTIN_PROXY !== mine){
+    list.push({ id:'builtin', make:u => BUILTIN_PROXY + '/?url=' + encodeURIComponent(u) });
   }
   const pub = [...PUBLIC_PROXIES];
   const gi = pub.findIndex(p => p.id === state.goodProxy);
@@ -292,7 +297,7 @@ async function yahooQuote(symbol){
     try{
       const { json } = await fetchJson(p.make(target));
       const q = parseYahoo(json);
-      if(p.id !== 'mine') state.goodProxy = p.id;
+      if(p.id !== 'mine' && p.id !== 'builtin') state.goodProxy = p.id;
       return q;
     }catch(e){
       if(e.notFound) throw e;
@@ -771,7 +776,7 @@ function openSettings(){
         <div class="hint">자동 환율을 못 불러올 때만 사용돼요.${state.fx ? ` 최근 자동 환율: ${Math.round(state.fx.rate).toLocaleString('ko-KR')}원 (${fmtTime(state.fx.time)})` : ''}</div></div>
       <div class="field"><label for="sProxy">내 시세 프록시 주소 (선택)</label>
         <input class="input" id="sProxy" value="${esc(st.proxyUrl)}" placeholder="https://xxx.workers.dev" style="font-size:1rem" autocapitalize="off">
-        <div class="hint">시세가 자주 안 불러와질 때 설정해요. (README의 Cloudflare 안내 참고)</div></div>
+        <div class="hint">기본 프록시가 이미 들어 있어서 보통은 비워 두시면 돼요. 다른 프록시를 쓸 때만 넣으세요.</div></div>
       <div class="field"><label for="sKey">Finnhub API 키 (선택, 미국 주식용)</label>
         <input class="input" id="sKey" value="${esc(st.finnhubKey)}" placeholder="비워 둬도 됩니다" style="font-size:1rem" autocapitalize="off">
         <div class="hint">finnhub.io 무료 가입 후 받은 키. 미국 주식 시세가 더 안정적이에요.</div></div>

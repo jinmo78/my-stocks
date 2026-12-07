@@ -1,0 +1,6 @@
+# Cloudflare Worker 시세 프록시 배포 설정
+# 배포: npx wrangler deploy
+name = "stock-proxy"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true

@@ -1,6 +1,6 @@
 // 앱 화면 파일만 저장해 두었다가 인터넷이 없어도 앱이 열리게 함.
 // 시세(외부 주소) 요청은 건드리지 않음 → 항상 최신 시세 조회.
-const CACHE = 'mystocks-v1';
+const CACHE = 'mystocks-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', e => {

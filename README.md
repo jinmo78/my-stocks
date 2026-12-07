@@ -49,7 +49,11 @@ python -m http.server 8000
 > 실제 테스트에서도 공개 프록시 3곳이 모두 실패한 적이 있었습니다.
 > 아버지가 매일 편하게 쓰시려면 아래 **"내 전용 프록시"를 꼭 설정하시는 것을 권장**합니다.
 
-### ⭐ 권장: 내 전용 프록시 만들기 (Cloudflare Workers, 무료·카드 등록 불필요)
+### ✅ 현재 설정: 전용 프록시 배포 완료
+- `https://stock-proxy.dejay260515.workers.dev` 가 앱(`index.html`의 `BUILTIN_PROXY`)에 기본으로 들어 있어 별도 설정이 필요 없습니다.
+- 프록시 코드를 고친 뒤 다시 배포: `npx wrangler deploy` (설정은 `wrangler.toml`)
+
+### 내 전용 프록시 만들기 (Cloudflare Workers, 무료·카드 등록 불필요)
 1. https://dash.cloudflare.com 에서 무료 가입
 2. 왼쪽 메뉴 **Workers & Pages** → **Create** → **Create Worker** → 이름 입력 (예: `stock-proxy`) → **Deploy**
 3. **Edit code** 클릭 → 기존 코드를 모두 지우고 `cloudflare-worker.js` 내용을 붙여넣기 → **Deploy**
